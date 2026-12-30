@@ -1,0 +1,133 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "solo-here",
+    "name": "Devices: SoloHere",
+    "area": "Device",
+    "version": "0.2.0",
+    "author": "jfk",
+    "description": "Solo a device in Bitwig Studio and hear the chain up to that point. SoloHere temporarily bypasses the effects that follow it on the track.",
+    "documentation": "readme"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "windows",
+    "architecture": "x64"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "jfk.mods.solohere.SoloHere"
+  },
+  "targets": {
+    "com.bitwig.flt.widget.core.device.sxY.MRY": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/device/sxY",
+      "name": "MRY",
+      "descriptor": "(LOFA;I)V"
+    },
+    "dYc.Hnt": {
+      "kind": "method",
+      "owner": "dYc",
+      "name": "Hnt",
+      "descriptor": "(LdyC;)V"
+    },
+    "dzk.UNj": {
+      "kind": "method",
+      "owner": "dzk",
+      "name": "UNj",
+      "descriptor": "()V"
+    },
+    "com.bitwig.flt.widget.core.device.sxY.FzB": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/device/sxY",
+      "name": "FzB",
+      "descriptor": "(LOFA;)V"
+    },
+    "dyV": {
+      "kind": "class",
+      "class": "dyV"
+    },
+    "dzk": {
+      "kind": "class",
+      "class": "dzk"
+    },
+    "dzk.IwV": {
+      "kind": "field",
+      "owner": "dzk",
+      "name": "IwV",
+      "descriptor": "LdyU;"
+    },
+    "dyV.init": {
+      "kind": "method",
+      "owner": "dyV",
+      "name": "<init>",
+      "descriptor": "(LdyU;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "meter-owner",
+      "target": "com.bitwig.flt.widget.core.device.sxY.MRY",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "buildingMeter",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/device/sxY;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "add-headphones",
+      "target": "com.bitwig.flt.widget.core.device.sxY.MRY",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dYc.Hnt",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "addHeadphones",
+        "descriptor": "(LdYc;LdyC;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "cancel-listening",
+      "target": "dzk.UNj",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "cancel",
+        "descriptor": "(Ldzk;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "detach-meter",
+      "target": "com.bitwig.flt.widget.core.device.sxY.FzB",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "detach",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/device/sxY;)V",
+        "args": [
+          "this"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "dyV",
+    "dyV.init",
+    "dzk",
+    "dzk.IwV"
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}

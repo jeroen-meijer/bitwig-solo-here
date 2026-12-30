@@ -1,0 +1,6 @@
+.DS_Store
+/bitwig
+/build/
+/out/
+*.jar
+*.zip
