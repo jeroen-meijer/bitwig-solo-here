@@ -26,3 +26,5 @@ java -jar "$modkit" finish build/classes build/hooks.json "$bitwig" "$libs"
 jar --create --file "$out/helper.jar" -C build/classes .
 uv run --no-project python tool/manifest.py solo-here/mod.json build/hooks.json > "$out/mod.json"
 cp -R solo-here/src solo-here/build.json LICENSE README.md "$out/"
+mkdir -p "$out/images"
+cp images/solo-here.png "$out/images/"
